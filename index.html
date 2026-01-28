@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Hóa đơn Điện tử</title>
+
+</head>
+<body>
+    <div class="container">
+        <h1>Hệ thống Hóa đơn Điện tử</h1>
+        <p class="subtitle">Danh sách hóa đơn</p>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Tìm kiếm..." id="searchInput">
+        </div>
+
+        <table id="invoiceTable">
+            <thead>
+                <tr>
+                    <th>Nhà cung cấp</th>
+                    <th>Ngày hóa đơn</th>
+                    <th>Số tiền</th>
+                    <th>Tải xuống</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Công ty ABC</td>
+                    <td>10/01/2026</td>
+                    <td>5.000.000 VNĐ</td>
+                    <td><a href="./invoices/hoa_don_01.pdf" class="download-btn" download>Tải</a></td>
+                </tr>
+                <tr>
+                    <td>Công ty XYZ</td>
+                    <td>11/01/2026</td>
+                    <td>7.500.000 VNĐ</td>
+                    <td><a href="./invoices/hoa_don_02.pdf" class="download-btn" download>Tải</a></td>
+                </tr>
+                <tr>
+                    <td>Công ty DEF</td>
+                    <td>12/01/2026</td>
+                    <td>3.200.000 VNĐ</td>
+                    <td><a href="./invoices/hoa_don_03.pdf" class="download-btn" download>Tải</a></td>
+                </tr>
+                <tr>
+                    <td>Công ty GHI</td>
+                    <td>13/01/2026</td>
+                    <td>12.000.000 VNĐ</td>
+                    <td><a href="./invoices/hoa_don_04.pdf" class="download-btn" download>Tải</a></td>
+                </tr>
+                <tr>
+                    <td>Công ty JKL</td>
+                    <td>14/01/2026</td>
+                    <td>8.750.000 VNĐ</td>
+                    <td><a href="./invoices/hoa_don_05.pdf" class="download-btn" download>Tải</a></td>
+                </tr>
+                <tr>
+                    <td>Công ty MNO</td>
+                    <td>15/01/2026</td>
+                    <td>6.300.000 VNĐ</td>
+                    <td><a href="./invoices/hoa_don_06.pdf" class="download-btn" download>Tải</a></td>
+                </tr>
+                <tr>
+                    <td>Công ty PQR</td>
+                    <td>16/01/2026</td>
+                    <td>9.100.000 VNĐ</td>
+                    <td><a href="./invoices/hoa_don_07.pdf" class="download-btn" download>Tải</a></td>
+                </tr>
+                <tr>
+                    <td>Công ty STU</td>
+                    <td>17/01/2026</td>
+                    <td>4.500.000 VNĐ</td>
+                    <td><a href="./invoices/hoa_don_08.pdf" class="download-btn" download>Tải</a></td>
+                </tr>
+                <tr>
+                    <td>Công ty VWX</td>
+                    <td>18/01/2026</td>
+                    <td>11.200.000 VNĐ</td>
+                    <td><a href="./invoices/hoa_don_09.pdf" class="download-btn" download>Tải</a></td>
+                </tr>
+                <tr>
+                    <td>Công ty YZA</td>
+                    <td>19/01/2026</td>
+                    <td>5.800.000 VNĐ</td>
+                    <td><a href="./invoices/hoa_don_10.pdf" class="download-btn" download>Tải</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const table = document.getElementById('invoiceTable');
+        const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            for (let row of rows) {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
